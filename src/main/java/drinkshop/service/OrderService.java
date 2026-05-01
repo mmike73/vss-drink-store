@@ -4,6 +4,8 @@ import drinkshop.domain.Order;
 import drinkshop.domain.OrderItem;
 import drinkshop.domain.Product;
 import drinkshop.repository.Repository;
+import drinkshop.service.validator.OrderValidator;
+import drinkshop.service.validator.Validator;
 
 import java.util.List;
 
@@ -12,13 +14,19 @@ public class OrderService {
     private final Repository<Integer, Order> orderRepo;
     private final Repository<Integer, Product> productRepo;
 
-    public OrderService(Repository<Integer, Order> orderRepo, Repository<Integer, Product> productRepo) {
+    //ADDED
+    private final Validator<Order> orderValidartor;
+
+    public OrderService(Repository<Integer, Order> orderRepo, Repository<Integer, Product> productRepo, Validator<Order> orderValidator) {
         this.orderRepo = orderRepo;
         this.productRepo = productRepo;
-
+        //ADDED
+        this.orderValidartor = orderValidator;
     }
 
     public void addOrder(Order o) {
+        //ADDED
+        orderValidartor.validate(o);
         orderRepo.save(o);
     }
 
